@@ -139,27 +139,8 @@ sudo rm -f /tmp/tv_dhcp.leases
 
 ---
 
-## 5. Güvenli Debloat Listesi & Performans İpuçları
+## 5. Dokunulmaması Gereken Paketler & İpuçları
 
-Bu 13 paket `pm disable-user --user 0 <paket>` ile güvenle devre dışı bırakılabilir (RAM rahatlatır, TV işlevlerini bozmaz):
-
-```bash
-com.syncmint.edgeacr
-com.stark.store
-com.google.android.apps.wellbeing
-fusion.android.tv.demo
-com.cvte.tv.burn
-com.cvte.tv.remotedebug
-com.cvte.tv.pictorial
-com.cvte.tv.steward
-com.seraphic.openinet.cvte
-com.google.android.feedback
-com.google.android.gms.location.history
-com.android.dreams.basic
-com.android.printspooler
-```
-
-### Dokunulmaması Gerekenler
 - **`com.cvte.tv.launcher.space`**: Kesinlikle açık kalmalı (bootloop sebebi).
 - **`com.cvte.tvservice` / `com.cvte.tv.api.impl` / `com.cvte.tv.setting` / `com.mediatek.tv.service`**: Canlı TV (DTV/ATV), HDMI girişleri ve donanım ayarları için zorunlu.
 - **Not (GMS / Play Store):** `/vendor/tvconfig/menu_config_xml/cvte_white_black_list.ini` içinde `[disableinlivetv]` kuralı vardır; CVTE canlı TV'de RAM kazanmak için `com.google.android.gms` ve `com.android.vending` paketlerini otomatik yönetir.

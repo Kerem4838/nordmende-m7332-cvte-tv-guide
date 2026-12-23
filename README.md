@@ -139,27 +139,8 @@ sudo rm -f /tmp/tv_dhcp.leases
 
 ---
 
-## 5. Safe Debloat List & Warnings
+## 5. Packages You MUST Keep Enabled
 
-These 13 packages can be safely disabled with `pm disable-user --user 0 <pkg>`:
-
-```bash
-com.syncmint.edgeacr
-com.stark.store
-com.google.android.apps.wellbeing
-fusion.android.tv.demo
-com.cvte.tv.burn
-com.cvte.tv.remotedebug
-com.cvte.tv.pictorial
-com.cvte.tv.steward
-com.seraphic.openinet.cvte
-com.google.android.feedback
-com.google.android.gms.location.history
-com.android.dreams.basic
-com.android.printspooler
-```
-
-### Packages You MUST Keep Enabled
 - **`com.cvte.tv.launcher.space`**: Must stay enabled (disabling causes bootloop).
 - **`com.cvte.tvservice` / `com.cvte.tv.api.impl` / `com.cvte.tv.setting` / `com.mediatek.tv.service`**: Required for Live TV (DTV/ATV), HDMI inputs, and hardware settings.
 - **Note on GMS / Play Store:** `/vendor/tvconfig/menu_config_xml/cvte_white_black_list.ini` contains `[disableinlivetv]`, so CVTE automatically toggles `com.google.android.gms` and `com.android.vending` to save RAM during Live TV.
