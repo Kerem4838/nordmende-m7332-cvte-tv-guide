@@ -1,8 +1,38 @@
-# Nordmende / Onvo / Saba Smart TV (CVTE `TP.SK706S.PC822` / MediaTek `m7332`) — Technical & Bootloop Recovery Guide
+# Nordmende / Onvo / Saba Smart TV (`TP.SK706S.PC822` / `m7332`) — Clean Firmware Partition Backups & Recovery
 
-> 🇹🇷 **[Türkçe Rehber için buraya tıklayın (README.tr.md)](README.tr.md)**
+> 🇹🇷 **[Türkçe açıklama için buraya tıklayın (README.tr.md)](README.tr.md)**
 
-This repository documents verified hardware/software details, hidden service menu codes, safe debloat packages, **no-factory-reset bootloop recovery steps**, and clean non-personal firmware partition dumps for AOSP Android 11 (`userdebug`) CVTE StarkOS Smart TVs based on the **`TP.SK706S.PC822`** (`m7332` / `MT9632EAATAF`) mainboard (sold under **Nordmende**, **Onvo**, **Saba**, **Sunny**, and similar brands).
+Clean, **non-personal** raw eMMC partition backups (`.img.gz` + `SHA256SUMS.txt`) and recovery reference for AOSP Android 11 (`userdebug`) CVTE StarkOS Smart TVs built on the **`TP.SK706S.PC822`** (`m7332` / `MT9632EAATAF`) mainboard (**Nordmende**, **Onvo**, **Saba**, **Sunny**, etc., customer `ONVO`, `SW_414`, panel `PANDA_CC500PV6D`).
+
+## Download Firmware Partition Backups
+
+➡️ **[Download `v1.0.0` from GitHub Releases](https://github.com/Kerem4838/nordmende-m7332-cvte-tv-guide/releases/tag/v1.0.0)** (~138 MB compressed)
+
+| File | Size | Partition Purpose |
+|---|---|---|
+| `MBOOT.img.gz` / `MBOOTBAK.img.gz` | 1.4 MB each | Bootloader & backup |
+| `boot.img.gz` | 8.3 MB | Linux kernel + ramdisk |
+| `recovery.img.gz` | 15 MB | Android Recovery |
+| `dtb.img.gz` | 13 KB | Device Tree Blob |
+| `optee.img.gz` | 5.1 MB | Trusted Execution Environment (TEE) |
+| `armfw.img.gz` | 121 KB | ARM firmware |
+| `RTPM.img.gz` | 22 KB | Power management firmware |
+| `tvconfig.img.gz` | 9.5 MB | CVTE / MTK TV config |
+| `project_id.img.gz` | 24 KB | Panel & project ID |
+| `cusdata.img.gz` | 2.7 MB | Customer (`ONVO`) customization |
+| `linux_rootfs_a.img.gz` | 47 MB | Low-level Linux rootfs |
+| `tvservice.img.gz` | 43 MB | TV hardware services |
+| `3rd_a.img.gz` | 5.6 MB | System/3rd-party extensions |
+| `SHA256SUMS.txt` | 1.2 KB | Integrity checksums |
+
+Verify integrity after downloading:
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+- **Excluded for privacy & device safety:** `tvcertificate`, `ciplus`, `eeprom_a`, `factorydata`, `factory_a`, `MPOOL`, `userdata`, `cha`, `chb`, `dvbsdb_a`, `schedpvr`.
+- **Not a direct FAT32 USB package:** These are raw eMMC dumps for UART/eMMC recovery and reference — they cannot be dropped onto a FAT32 USB drive as `allupgrade706_...bin` without MBoot repacking.
+- **Not included yet:** `super` (`system` + `vendor` + `product` + `odm`, ~2.1 GB raw).
 
 > [!CAUTION]
 > **CRITICAL WARNING:** **NEVER disable or uninstall the stock launcher (`com.cvte.tv.launcher.space`) on this CVTE firmware!**

@@ -1,8 +1,38 @@
 > 🇬🇧 **[Read in English (README.md)](README.md)**
 
-# Nordmende / Onvo / Saba Smart TV (CVTE `TP.SK706S.PC822` / MediaTek `m7332`) Teknik Rehber & Kurtarma Kılavuzu
+# Nordmende / Onvo / Saba Smart TV (`TP.SK706S.PC822` / `m7332`) — Temiz Firmware Bölüm Yedekleri & Kurtarma
 
-Bu rehber, Google TV / sertifikalı Android TV olmayan, **CVTE StarkOS / AOSP Android 11 (`userdebug`)** tabanlı Nordmende (ve aynı anakartı kullanan Onvo / Saba / Sunny vb.) televizyonlar için doğrulanmış donanım bilgilerini, servis menü kodlarını, güvenli debloat listesini ve **boot animasyonunda takılma (bootloop) kurtarma adımlarını** içerir.
+Bu depo, **`TP.SK706S.PC822`** (`m7332` / `MT9632EAATAF`) anakartlı AOSP Android 11 (`userdebug`) CVTE StarkOS televizyonlar (**Nordmende**, **Onvo**, **Saba**, **Sunny** vb., müşteri `ONVO`, `SW_414`, panel `PANDA_CC500PV6D`) için **kişisel veri içermeyen temiz ham eMMC bölüm yedeklerini** ve kurtarma bilgilerini barındırır.
+
+## Firmware Bölüm Yedeklerini İndir
+
+➡️ **[GitHub Releases `v1.0.0` sürümünden indirin](https://github.com/Kerem4838/nordmende-m7332-cvte-tv-guide/releases/tag/v1.0.0)** (sıkıştırılmış ~138 MB)
+
+| Dosya | Boyut | Açıklama |
+|---|---|---|
+| `MBOOT.img.gz` / `MBOOTBAK.img.gz` | 1.4 MB (her biri) | Bootloader ve yedeği |
+| `boot.img.gz` | 8.3 MB | Linux çekirdeği + ramdisk |
+| `recovery.img.gz` | 15 MB | Android Recovery |
+| `dtb.img.gz` | 13 KB | Device Tree Blob |
+| `optee.img.gz` | 5.1 MB | Güvenli ortam (TEE) |
+| `armfw.img.gz` | 121 KB | ARM firmware |
+| `RTPM.img.gz` | 22 KB | Güç yönetimi firmware |
+| `tvconfig.img.gz` | 9.5 MB | CVTE / MTK TV yapılandırması |
+| `project_id.img.gz` | 24 KB | Panel ve proje kimliği |
+| `cusdata.img.gz` | 2.7 MB | Müşteri (`ONVO`) özelleştirme |
+| `linux_rootfs_a.img.gz` | 47 MB | Alt seviye Linux rootfs |
+| `tvservice.img.gz` | 43 MB | TV donanım servisleri |
+| `3rd_a.img.gz` | 5.6 MB | Sistem / 3. parti eklentiler |
+| `SHA256SUMS.txt` | 1.2 KB | Bütünlük doğrulama özetleri |
+
+İndirdikten sonra bütünlüğü doğrulamak için:
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+- **Gizlilik ve cihaz güvenliği için hariç tutulanlar:** `tvcertificate`, `ciplus`, `eeprom_a`, `factorydata`, `factory_a`, `MPOOL`, `userdata`, `cha`, `chb`, `dvbsdb_a`, `schedpvr`.
+- **Doğrudan FAT32 USB flash paketi değildir:** Bu dosyalar UART/eMMC kurtarma ve referans amaçlı ham bölüm yedekleridir; MBoot paketlemesi olmadan FAT32 USB belleğe `allupgrade706_...bin` gibi atılıp doğrudan yüklenemez.
+- **Henüz eklenmeyen:** `super` (`system` + `vendor` + `product` + `odm`, ham ~2.1 GB).
 
 > [!CAUTION]
 > **EN ÖNEMLİ UYARI:** Bu cihazda stok başlatıcı olan **`com.cvte.tv.launcher.space` paketini kesinlikle devre dışı bırakmayın (disable) veya kaldırmayın!**
